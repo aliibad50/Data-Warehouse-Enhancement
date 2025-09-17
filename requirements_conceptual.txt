@@ -1,0 +1,33 @@
+# Conceptual Requirements & Data Sources
+
+## Data Sources:
+1.  E-commerce Platform Database:
+    * Customer information (for Dim_Customer enhancements)
+    * Product catalog (for Dim_Product)
+    * Sales transactions (for Fact_Sales, including Order_ID)
+    * Promotion details (for Dim_Promotion)
+2.  Loyalty Program System:
+    * Loyalty member data (ID, Customer ID, program name, tier, points, sign-up date)
+3.  Web Server Logs / Website Event Tracking System (e.g., Google Analytics, Segment, Snowplow, or custom):
+    * Page views, product views, category views
+    * Add to cart, remove from cart events
+    * Session information (device, browser, IP)
+4.  Marketing Campaign Management System:
+    * Campaign details (name, type, channel, dates, cost)
+
+## Technology Stack (Illustrative - adapt as needed):
+* Relational Database Management System (RDBMS) for Data Warehouse (e.g., PostgreSQL, MySQL, SQL Server, Snowflake, Redshift, BigQuery).
+* ETL (Extract, Transform, Load) Tool or Framework:
+    * Python (with libraries like Pandas, SQLAlchemy, psutil for database interaction, potentially Apache Airflow for orchestration)
+    * Dedicated ETL tools (e.g., Apache NiFi, Talend, Informatica PowerCenter, AWS Glue, Azure Data Factory)
+* Business Intelligence (BI) and Visualization Tool (e.g., Tableau, Power BI, Looker, Metabase).
+* (Optional) Data processing frameworks for large volumes (e.g., Apache Spark).
+* (Optional) Event streaming platform for website activity (e.g., Apache Kafka, AWS Kinesis).
+
+## Key Processes to Develop:
+* ETL pipelines for each new and modified table.
+* Logic for SCD Type 2 handling for `Dim_Loyalty_Member` and potentially other dimensions like `Dim_Product.Price`.
+* Data quality checks and validation rules.
+* Calculation logic (e.g., Age from Date_Of_Birth).
+* Attribution logic for linking sales to campaigns (if direct `Campaign_ID` in `Fact_Sales` is used).
+* Sessionization logic for website events if not provided by the source.

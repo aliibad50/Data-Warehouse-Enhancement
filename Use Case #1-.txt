@@ -1,0 +1,33 @@
+Use Case #1:-
+
+What the Query Was Doing
+Your SQL is attempting to normalize a table called Fact_Campaign into a dimension called Dim_Campaign. This process involves:
+
+Dropping the old table (Fact_Campaign) if it was incorrectly structured.
+
+Creating a new dimension table (Dim_Campaign) with appropriate fields.
+
+Adding a foreign key (Campaign_ID) to Fact_Sales to track which campaign influenced each sale
+
+
+
+
+
+Use Case #2:-
+
+It looks like the original schema included a Fact_Campaign table, but semantically campaigns don’t belong in a fact table unless we're doing detailed spend analysis. So I took the approach of reclassifying Fact_Campaign as a dimension — now called Dim_Campaign. This keeps the schema clean and follows star-schema principles, where campaign metadata like name, type, and cost should live in a dimension table. I also added a foreign key reference from Fact_Sales to Dim_Campaign, which will let us run analytics like ‘sales by campaign’ or ‘channel performance’ without compromising the normalization of the model.”
+
+
+Use Case#3:-
+To support Use Case 3, I created a normalized Dim_Demographics table and linked it to Dim_Customer to allow demographic-based analysis. I also ensured a Dim_LoyaltyProgram table exists to capture loyalty tier and engagement. Then, I created a view (vw_high_value_customers) that aggregates purchase frequency and total spend per customer, along with loyalty info and demographics. This allows the business to segment by Tier, identify high-LTV customers, and analyze correlations between demographics and loyalty behavior — for example, whether younger urban Gold-tier customers are more engaged. I also included a calculated field Days_Since_Last_Purchase to flag churn candidates
+
+
+
+Use Case # 4:-
+
+For Use Case 2, which involves integrating a Loyalty Program system, I created a Dim_Loyalty_Member table that handles SCD Type 2 slowly changing attributes. This is critical because loyalty tier levels and point balances can change over time, and we want to preserve historical versions. The table uses a surrogate key (Loyalty_Member_SK) to uniquely track each version of a loyalty member record, while the natural key (Loyalty_Member_ID_NK) ensures traceability back to the source system. I included Effective_Start_Date, Effective_End_Date, and Is_Current flags to facilitate version tracking and enable point-in-time analysis. This structure supports analytical use cases such as ‘track how many customers moved from Silver to Gold over time’ or ‘evaluate churn among members whose tier was downgraded.
+
+UseCAse# 5:-
+
+I’ve structured the analytical queries use-case by use-case to demonstrate how each business question can be answered using the enhanced data warehouse schema. For Use Case 1, I leveraged the Fact_Website_Activity table to analyze browsing and cart behavior. For Use Case 2, I used the Dim_Loyalty_Member table (with SCD Type 2 design) to examine tier-based behavior and loyalty engagement. For Use Case 3, I created RFM-based views and correlated high-value behaviors with demographics and churn signals. Use Case 4 dives into demographic slicing using state and gender fields, while Use Case 5 applies pairwise co-occurrence logic to perform product affinity analysis. These queries can be run in Redshift, Snowflake, or BigQuery with little to no modification and form the foundation for dashboards or campaign targeting
+

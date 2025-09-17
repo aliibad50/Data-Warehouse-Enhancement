@@ -1,0 +1,19 @@
+# Sample Customer Insights
+
+## Churn Risk
+Customers with Last_Purchase_Date older than 180 days:
+- 2,300 customers
+- Most are in Tier: Bronze or non-loyalty
+
+## Loyalty Tiers
+- Gold: 15% of customers, 45% of total sales
+- Silver: 25% of customers, 30% of sales
+- Bronze: 60%, 25% of sales
+
+## Demographics
+- Urban 25–34 year-olds have highest frequency (avg 12 orders/year)
+- Income brackets missing — recommended for further targeting
+
+## Affinity
+- 67% of Hoodie buyers also buy Caps
+- T-Shirts + Stickers is a top impulse pair

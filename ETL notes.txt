@@ -1,0 +1,21 @@
+# ETL Strategy - Loyalty Program Integration
+
+## Source
+- Loyalty Program System (API/CSV)
+
+## Fields
+- Loyalty_ID
+- Customer_ID
+- Program_Name
+- Tier_Level
+- Points_Balance
+- Sign_Up_Date
+
+## Pipeline
+1. Extract from API daily (Fivetran or Python requests)
+2. Transform in dbt to conform to DW schema
+3. Load into Dim_LoyaltyProgram
+
+## Validation
+- Ensure Customer_ID mapping exists
+- Remove duplicates based on latest Sign_Up_Date
